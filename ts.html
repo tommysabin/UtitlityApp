@@ -1,0 +1,104 @@
+<html lang="en">
+<!-- Accessibility not recommended: prevents all user zooming -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<head>
+<style>
+body{
+text-align:center;
+/*
+background-image:url('https://www.electronics-tutorials.ws/wp-content/uploads/2022/08/binary-numbers.jpg');
+*/
+background-color:#133d04;
+background-size:fit-content;
+background-repeat:no-repeat;
+touch-action:manipulation;
+overflow-X:hidden;
+}
+#bgImg{
+position:absolute;
+left:-108.6%;
+width:208.7%;
+height:100%;
+animation:movBg 2.4s linear infinite;
+z-index:-1;
+}
+@keyframes movBg{
+from{transform:translateX(51.9%);}
+to{transform:translateX(1.9%);}
+}
+input{
+position:absolute;
+background-color:red;
+color:yellow;
+outline:5px solid purple;
+width:300px;
+}
+#v2{
+position:absolute;
+top:160px;
+}
+#resultVal{
+font-size:18px;
+top:210px;
+text-align:center;
+}
+#qrPic{
+position:relative;
+width:100px;
+top:250px;
+}
+#myImgVal{
+position:relative;
+top:200px;
+}
+p{
+position:relative;
+top:90px;
+color:yellow;
+font-family:arial;
+text-decoration:underline;
+text-decoration-color:red;
+}
+#p2{
+text-align:center;
+left:60px;
+top:240px;
+font-size:25px;
+width:300px;
+text-decoration-color:black;
+}
+</style>
+</head>
+<body>
+<img id="bgImg" src="https://www.electronics-tutorials.ws/wp-content/uploads/2022/08/binary-numbers.jpg">
+<h1 style="color:white;">Qr Generator/<br/>Compare Values:</h1>
+<form oninput="vals()">
+<input placeholder="value 1" id="v1" type="text"/>
+<input placeholder="value 2"id="v2" type="text"/>
+<input contenteditable="false" placeholder="Result" type="text" id="resultVal"/>
+<input id="myImgVal" placeholder="create Qr Code here:" oninput="vX()"/>
+</form>
+<img src="" id="qrPic"/>
+<p>my Qr Code:</p>
+<p id="p2">
+To execute the QR Code below, Type the URL from the create QR Code box in the URL Bar up top to Search.
+Or use a different mobile device to Scan the Physical image to Search.
+</p>
+<script>
+function vals(){
+var x1 = document.getElementById('v1').value;
+var x2 = document.getElementById('v2').value;
+if(x1==x2){
+document.getElementById('resultVal').value="matched";
+ }else{
+document.getElementById('resultVal').value="not matched";
+}
+}
+var valx = document.getElementById('myImgVal');
+var qrX = document.getElementById('qrPic');
+function vX(){
+qrX.src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" + valx.value;
+}
+</script>
+</body>
+</html>
